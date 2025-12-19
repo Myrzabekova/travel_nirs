@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_home"
+        android:title="Главная" />
+
+    <item
+        android:id="@+id/nav_tours"
+        android:icon="@drawable/ic_tours"
+        android:title="Туры" />
+
+    <item
+        android:id="@+id/nav_hotels"
+        android:icon="@drawable/ic_hotel"
+        android:title="Отели" />
+
+    <item
+        android:id="@+id/nav_events"
+        android:icon="@drawable/ic_events"
+        android:title="События" />
+
+    <item
+        android:id="@+id/nav_map"
+        android:icon="@drawable/ic_map"
+        android:title="Карта" />
+</menu>

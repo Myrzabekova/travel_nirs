@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Путеводитель по Кыргызстану</string>
+
+    <!-- Навигация -->
+    <string name="nav_home">Главная</string>
+    <string name="nav_tours">Туры</string>
+    <string name="nav_events">Мероприятия</string>
+    <string name="nav_map">Карта</string>
+
+    <!-- Главная страница -->
+    <string name="home_title">Добро пожаловать!</string>
+    <string name="home_subtitle">Путеводитель по Кыргызстану</string>
+    <string name="home_about">О приложении</string>
+    <string name="home_features">Возможности</string>
+
+    <!-- Туры -->
+    <string name="tours_title">Туры по Кыргызстану</string>
+    <string name="tour_difficulty">Сложность:</string>
+    <string name="tour_duration">Продолжительность:</string>
+
+    <!-- Мероприятия -->
+    <string name="events_title">Мероприятия в Бишкеке</string>
+
+    <!-- Карта -->
+    <string name="map_title">Карта маршрутов</string>
+    <string name="location_permission_denied">Разрешение на местоположение отклонено</string>
+
+    <!-- Google Maps API Key -->
+    <string name="google_maps_key">AIzaSyDummy_Key_Replace_With_Your_Real_Key</string>
+</resources>

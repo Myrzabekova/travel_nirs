@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="event_card" type="id" />
+    <item name="event_name" type="id" />
+    <item name="event_description" type="id" />
+    <item name="event_date" type="id" />
+    <item name="event_time" type="id" />
+    <item name="event_location" type="id" />
+    <item name="event_category" type="id" />
+    <item name="tour_card" type="id" />
+    <item name="tour_name" type="id" />
+    <item name="tour_description" type="id" />
+    <item name="tour_location" type="id" />
+    <item name="tour_difficulty" type="id" />
+    <item name="tour_duration" type="id" />
+    <item name="events_recycler_view" type="id" />
+    <item name="nav_home" type="id" />
+    <item name="nav_tours" type="id" />
+    <item name="nav_events" type="id" />
+    <item name="nav_map" type="id" />
+    <item name="tours_recycler_view" type="id" />
+    <item name="toursRecyclerView" type="id" />
+    <item name="restaurant_image" type="id" />
+    <item name="restaurant_name" type="id" />
+    <item name="restaurant_description" type="id" />
+    <item name="restaurant_location" type="id" />
+    <item name="restaurant_cuisine" type="id" />
+    <item name="restaurant_rating" type="id" />
+    <item name="restaurant_price" type="id" />
+    <item name="nav_restaurants" type="id" />
+    <item name="nav_hotels" type="id" />
+    <item name="restaurant_address" type="id" />
+    <item name="restaurant_instagram" type="id" />
+</resources>
