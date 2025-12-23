@@ -2,7 +2,8 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
 
     <!-- Карта -->
     <org.osmdroid.views.MapView
@@ -15,10 +16,10 @@
         android:id="@+id/control_panel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
+        android:layout_margin="12dp"
         android:layout_alignParentTop="true"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="8dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="12dp"
         app:cardBackgroundColor="#FFFFFF">
 
         <LinearLayout
@@ -27,14 +28,30 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Заголовок -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🗺️ Построение маршрута"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:textColor="#1B5E20"
-                android:layout_marginBottom="12dp" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="🇰🇬 Карта Кыргызстана"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#C62828" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏔️"
+                    android:textSize="24sp" />
+
+            </LinearLayout>
 
             <!-- Выбор типа маршрута -->
             <TextView
@@ -42,6 +59,8 @@
                 android:layout_height="wrap_content"
                 android:text="Тип маршрута:"
                 android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#424242"
                 android:layout_marginBottom="8dp" />
 
             <RadioGroup
@@ -57,53 +76,182 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="🚗 Машина"
-                    android:checked="true" />
+                    android:textSize="14sp"
+                    android:checked="true"
+                    android:buttonTint="#2196F3" />
 
                 <RadioButton
                     android:id="@+id/route_walk"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="🚶 Пешком" />
+                    android:text="🚶 Пешком"
+                    android:textSize="14sp"
+                    android:buttonTint="#4CAF50" />
 
             </RadioGroup>
 
-            <!-- Кнопки действий -->
+            <!-- Кнопки действий (первая строка) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <Button
+                    android:id="@+id/btn_my_location"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="📍 Моя точка"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="#2196F3"
+                    android:layout_marginEnd="6dp" />
+
+                <Button
+                    android:id="@+id/btn_clear_route"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="🗑️ Очистить"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="#F44336"
+                    android:layout_marginStart="6dp" />
+
+            </LinearLayout>
+
+            <!-- Кнопки действий (вторая строка) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
                 <Button
-                    android:id="@+id/btn_my_location"
+                    android:id="@+id/btn_show_kyrgyzstan"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
-                    android:text="📍 Моя точка"
+                    android:text="🏔️ Весь КР"
                     android:textSize="12sp"
-                    android:layout_marginEnd="8dp" />
+                    android:textStyle="bold"
+                    android:backgroundTint="#C62828"
+                    android:layout_marginEnd="6dp" />
 
                 <Button
-                    android:id="@+id/btn_clear_route"
+                    android:id="@+id/btn_toggle_landmarks"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
-                    android:text="🗑️ Очистить"
-                    android:textSize="12sp" />
+                    android:text="🏛️ Скрыть места"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="#FF9800"
+                    android:layout_marginStart="6dp" />
 
             </LinearLayout>
 
             <!-- Информация о маршруте -->
-            <TextView
-                android:id="@+id/route_info"
+            <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="👆 Нажмите на карте 2 точки для построения маршрута"
-                android:textSize="13sp"
-                android:textColor="#757575"
                 android:layout_marginTop="12dp"
-                android:padding="8dp"
-                android:background="#F5F5F5" />
+                app:cardCornerRadius="12dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="#FFF9C4">
+
+                <TextView
+                    android:id="@+id/route_info"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="👆 Нажмите на карте 2 точки для построения маршрута\n\n💡 Совет: Используйте кнопку '📍 Моя точка' для выбора вашего местоположения"
+                    android:textSize="13sp"
+                    android:textColor="#424242"
+                    android:padding="12dp"
+                    android:lineSpacingExtra="2dp" />
+
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Легенда достопримечательностей (внизу слева) -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentStart="true"
+        android:layout_margin="12dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="8dp"
+        app:cardBackgroundColor="#FFFFFF">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📍 Легенда"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#C62828"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🏛️ Города\n🌊 Озера\n🏔️ Горы\n🏰 История\n🌲 Природа"
+                android:textSize="12sp"
+                android:textColor="#424242"
+                android:lineSpacingExtra="2dp" />
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Информационная панель (внизу справа) -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="12dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="8dp"
+        app:cardBackgroundColor="#E3F2FD">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🇰🇬"
+                android:textSize="32sp"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Кыргызстан"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#1976D2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="199,951 км²"
+                android:textSize="10sp"
+                android:textColor="#757575" />
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>
